@@ -54,10 +54,10 @@ UPS_MIB_OIDS: dict[str, dict[str, Any]] = {
 }
 
 APC_MIB_OIDS: dict[str, dict[str, Any]] = {
-    "model": {"oid": "1.3.6.1.4.1.318.1.1.1.1.1.1.0"},
-    "name": {"oid": "1.3.6.1.4.1.318.1.1.1.1.1.2.0"},
-    "firmware": {"oid": "1.3.6.1.4.1.318.1.1.1.1.2.1.0"},
-    "serial_number": {"oid": "1.3.6.1.4.1.318.1.1.1.1.2.3.0"},
+    "model": {"oid": "1.3.6.1.4.1.318.1.1.8.1.5.0"},
+    "name": {"oid": "1.3.6.1.4.1.318.1.1.8.1.10.0"},
+    "firmware": {"oid": "1.3.6.1.4.1.318.1.1.8.1.2.0"},
+    "serial_number": {"oid": "1.3.6.1.4.1.318.1.1.8.1.6.0"},
     "battery_status": {"oid": "1.3.6.1.4.1.318.1.1.1.2.1.1.0"},
     "battery_charge": {"oid": "1.3.6.1.4.1.318.1.1.1.2.2.1.0", "poll_group": "fast"},
     "battery_temperature": {"oid": "1.3.6.1.4.1.318.1.1.1.2.2.2.0"},
@@ -66,26 +66,43 @@ APC_MIB_OIDS: dict[str, dict[str, Any]] = {
         "timeticks_minutes": True,
         "poll_group": "fast",
     },
-    "output_source_raw": {"oid": "1.3.6.1.4.1.318.1.1.1.4.1.1.0", "poll_group": "fast"},
-    # TODO: Prepend confirmed AP4421 (.1.3.6.1.4.1.318.1.1.8...) OIDs from snmpwalk.
+    "output_source_raw": {
+        "oids": [
+            "1.3.6.1.4.1.318.1.1.8.5.1.1.0",
+            "1.3.6.1.4.1.318.1.1.1.4.1.1.0",
+        ],
+        "poll_group": "fast",
+    },
     "active_source": {
-        "oids": ["1.3.6.1.4.1.318.1.1.1.4.1.1.0"],
+        "oids": [
+            "1.3.6.1.4.1.318.1.1.8.5.1.1.0",
+            "1.3.6.1.4.1.318.1.1.1.4.1.1.0",
+        ],
         "poll_group": "fast",
     },
     "output_voltage": {
-        "oids": ["1.3.6.1.4.1.318.1.1.1.4.2.1.0"],
+        "oids": [
+            "1.3.6.1.4.1.318.1.1.8.5.4.3.1.3.1.1.1",
+            "1.3.6.1.4.1.318.1.1.1.4.2.1.0",
+        ],
         "poll_group": "fast",
     },
     "output_current": {
-        "oids": [],
+        "oids": ["1.3.6.1.4.1.318.1.1.8.5.4.3.1.4.1.1.1"],
         "poll_group": "fast",
     },
-    "output_frequency": {"oid": "1.3.6.1.4.1.318.1.1.1.4.2.2.0"},
+    "output_frequency": {"oid": "1.3.6.1.4.1.318.1.1.8.5.4.2.1.4.1"},
     "output_load": {"oid": "1.3.6.1.4.1.318.1.1.1.4.2.3.0", "poll_group": "fast"},
-    "input_voltage": {"oid": "1.3.6.1.4.1.318.1.1.1.3.2.1.0", "poll_group": "fast"},
-    "input_frequency": {"oid": "1.3.6.1.4.1.318.1.1.1.3.2.4.0"},
+    "input_voltage": {
+        "oid": "1.3.6.1.4.1.318.1.1.8.5.3.3.1.3.1.1.1",
+        "poll_group": "fast",
+    },
+    "input_frequency": {"oid": "1.3.6.1.4.1.318.1.1.8.5.3.2.1.4.1"},
     "output_power": {
-        "oids": ["1.3.6.1.4.1.318.1.1.1.4.2.8.0"],
+        "oids": [
+            "1.3.6.1.4.1.318.1.1.8.5.4.3.1.13.1.1.1",
+            "1.3.6.1.4.1.318.1.1.1.4.2.8.0",
+        ],
         "poll_group": "fast",
     },
 }
