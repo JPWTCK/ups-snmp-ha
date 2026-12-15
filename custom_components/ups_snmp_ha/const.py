@@ -12,7 +12,7 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntityDescription,
 )
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntityDescription, SensorStateClass
-from homeassistant.const import UnitOfPower
+from homeassistant.const import UnitOfElectricCurrent, UnitOfPower
 from .icons_unified import resolve_binary_sensor_icon, resolve_sensor_icon
 
 DOMAIN = "ups_snmp_ha"
@@ -224,13 +224,27 @@ SNMP_SENSOR_DESCRIPTIONS = [
         state_class=SensorStateClass.MEASUREMENT,
         data_key="apc_output_load",
     ),
-        UpsSnmpSensorDescription(
+    UpsSnmpSensorDescription(
         key="apc_output_power",
         name="APC Output Power",
         native_unit_of_measurement=UnitOfPower.WATT,
         device_class=SensorDeviceClass.POWER,
         state_class=SensorStateClass.MEASUREMENT,
         data_key="apc_output_power",
+    ),
+    UpsSnmpSensorDescription(
+        key="output_current",
+        name="Output Current",
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        device_class=SensorDeviceClass.CURRENT,
+        state_class=SensorStateClass.MEASUREMENT,
+        data_key="output_current",
+    ),
+    UpsSnmpSensorDescription(
+        key="active_source",
+        name="Active Source",
+        data_key="active_source",
+        state_class=None,
     ),
 ]
 
