@@ -22,6 +22,10 @@ CANONICAL_CORE_METRICS: frozenset[str] = frozenset(
         "ac_power",
         "on_battery",
         "on_bypass",
+        "output_power",
+        "output_current",
+        "output_voltage",
+        "active_source",
     }
 )
 
@@ -29,6 +33,7 @@ CANONICAL_CORE_METRICS: frozenset[str] = frozenset(
 # Local adapter: UPS SNMP keys -> canonical metrics.
 LOCAL_TO_CANONICAL_METRIC: dict[str, str] = {
     "ac_power": "ac_power",
+    "active_source": "active_source",
     "apc_ac_power": "ac_power",
     "apc_battery_charge": "battery_charge",
     "apc_battery_status": "battery_status",
@@ -61,11 +66,14 @@ LOCAL_TO_CANONICAL_METRIC: dict[str, str] = {
     "name": "name",
     "on_battery": "on_battery",
     "on_bypass": "on_bypass",
+    "output_current": "output_current",
     "output_frequency": "output_frequency",
     "output_line_count": "output_line_count",
     "output_load": "output_load",
+    "output_power": "output_power",
     "output_source": "output_source",
     "output_source_raw": "output_source",
+    "output_voltage": "output_voltage",
     "runtime_remaining": "runtime_remaining",
     "seconds_on_battery": "seconds_on_battery",
     "serial_number": "serial_number",
