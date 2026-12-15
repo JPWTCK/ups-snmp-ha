@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (C) 2026 Anthony Burow
+# Copyright (C) 2026 github.com/aburow
 # https://github.com/aburow/ups-snmp-ha
 
 """UPS Unified capability profiles for SNMP polling.
@@ -67,13 +67,25 @@ APC_MIB_OIDS: dict[str, dict[str, Any]] = {
         "poll_group": "fast",
     },
     "output_source_raw": {"oid": "1.3.6.1.4.1.318.1.1.1.4.1.1.0", "poll_group": "fast"},
-    "output_voltage": {"oid": "1.3.6.1.4.1.318.1.1.1.4.2.1.0"},
+    # TODO: Prepend confirmed AP4421 (.1.3.6.1.4.1.318.1.1.8...) OIDs from snmpwalk.
+    "active_source": {
+        "oids": ["1.3.6.1.4.1.318.1.1.1.4.1.1.0"],
+        "poll_group": "fast",
+    },
+    "output_voltage": {
+        "oids": ["1.3.6.1.4.1.318.1.1.1.4.2.1.0"],
+        "poll_group": "fast",
+    },
+    "output_current": {
+        "oids": [],
+        "poll_group": "fast",
+    },
     "output_frequency": {"oid": "1.3.6.1.4.1.318.1.1.1.4.2.2.0"},
     "output_load": {"oid": "1.3.6.1.4.1.318.1.1.1.4.2.3.0", "poll_group": "fast"},
     "input_voltage": {"oid": "1.3.6.1.4.1.318.1.1.1.3.2.1.0", "poll_group": "fast"},
     "input_frequency": {"oid": "1.3.6.1.4.1.318.1.1.1.3.2.4.0"},
     "output_power": {
-        "oid": "1.3.6.1.4.1.318.1.1.1.4.2.8.0",
+        "oids": ["1.3.6.1.4.1.318.1.1.1.4.2.8.0"],
         "poll_group": "fast",
     },
 }
